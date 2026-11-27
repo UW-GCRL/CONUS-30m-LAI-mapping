@@ -5,6 +5,9 @@ dataset — a monthly, 30-meter Leaf Area Index (LAI) product covering the conti
 (CONUS) from 2000 to 2022, together with a **gap-filled** version, a per-pixel **QA** layer, and a
 per-year count of valid months (**nvalid**).
 
+The dataset is described in the data descriptor: You, H., Kang, Y., & Chen, M. (2026). *Scientific Data*.
+https://doi.org/10.1038/s41597-026-08731-w
+
 ## Dataset Overview
 
 | Attribute | Value |
@@ -179,16 +182,17 @@ R² is the squared Pearson correlation; RMSE and bias are in m² m⁻² (bias = 
   products" and "Exporting to GeoTIFF" above.
 - **Observation count:** `…/CONUS_Monthly_LAI_30m_obscount`, 276 monthly images of the number of
   cloud-free Landsat observations, on a 500 m grid (float, EPSG:5070).
+- Data descriptor (*Scientific Data*): https://doi.org/10.1038/s41597-026-08731-w
 - Dataset record (DOI): https://doi.org/10.5281/zenodo.23374236 (Zenodo; metadata and access information).
 
 ## Citation
-If you use this dataset or code, please cite the data record:
+If you use this dataset or code, please cite the data descriptor and the data record:
+
+> You, H., Kang, Y., & Chen, M. (2026). Monthly 30-m Leaf Area Index Dataset for the Contiguous United
+> States from 2000 to 2022. *Scientific Data*. https://doi.org/10.1038/s41597-026-08731-w
 
 > You, H., Kang, Y., & Chen, M. (2026). Monthly 30-m Leaf Area Index Dataset for the Contiguous United
 > States from 2000 to 2022. Zenodo. https://doi.org/10.5281/zenodo.23374236
-
-Data descriptor (in review): You, H., Kang, Y., & Chen, M. Monthly 30-m Leaf Area Index Dataset for the
-Contiguous United States from 2000 to 2022. *Scientific Data*.
 
 Underlying LAI algorithm:
 

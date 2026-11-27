@@ -19,6 +19,7 @@ ee.Initialize(project="ee-hyou34")
 BASE = "projects/ee-hyou34/assets"
 GH = "https://github.com/UW-GCRL/CONUS-30m-LAI-mapping"
 DOI = "10.5281/zenodo.23374236"
+PAPER_DOI = "10.1038/s41597-026-08731-w"   # data descriptor, Scientific Data (published 2026-11-20)
 
 COMMON = {
     "github_repository": GH,
@@ -28,6 +29,10 @@ COMMON = {
     # must match the Zenodo record exactly (title, creators; Zenodo record type is "Data paper")
     "citation": ("You, H., Kang, Y. & Chen, M. (2026). Monthly 30-m Leaf Area Index Dataset for the "
                  "Contiguous United States from 2000 to 2022. Zenodo. https://doi.org/" + DOI),
+    "paper_doi": PAPER_DOI,
+    "paper_url": "https://doi.org/" + PAPER_DOI,
+    "paper_citation": ("You, H., Kang, Y. & Chen, M. (2026). Monthly 30-m Leaf Area Index Dataset for the "
+                       "Contiguous United States from 2000 to 2022. Scientific Data. https://doi.org/" + PAPER_DOI),
 }
 PROJ = ("Albers Equal Area Conic on the WGS 84 datum, with the EPSG:5070 projection parameters "
         "(standard parallels 29.5N and 45.5N, latitude of origin 23N, central meridian 96W); "
@@ -46,14 +51,17 @@ PROPS = {
         "LAI = value × 0.001 (int16). No-data: -32768 (masked). Retrieved (not gap-filled) LAI: pixels "
         "where CONUS_Monthly_LAI_30m_QA equals 0.\n\n"
         "Documentation and export settings: " + GH + "\n"
-        "Citation: " + COMMON["citation"])),
+        "Citation: " + COMMON["paper_citation"] + "\n"
+        "Data record: " + COMMON["citation"])),
     "CONUS_Monthly_LAI_30m_QA": dict(COMMON, qa_codes=QA_CODES, projection=PROJ, description=(
         "Gap-fill quality-assurance layer (uint8) for CONUS_Monthly_LAI_30m. Codes: " + QA_CODES +
         ". Code 255 is masked. GeoTIFF: 8-bit downloads declare NoData = 0, which would hide code 0, "
-        "so export QA.unmask(255) with formatOptions {noData: 255}. Docs: " + GH)),
+        "so export QA.unmask(255) with formatOptions {noData: 255}. Docs: " + GH +
+        ". Paper: https://doi.org/" + PAPER_DOI)),
     "CONUS_Monthly_LAI_30m_nvalid": dict(COMMON, projection=PROJ, description=(
         "Per-year count of months with a valid retrieval (1-12) per pixel (uint8) for "
-        "CONUS_Monthly_LAI_30m; pixel-years with no valid month are masked (stored 0). Docs: " + GH)),
+        "CONUS_Monthly_LAI_30m; pixel-years with no valid month are masked (stored 0). Docs: " + GH +
+        ". Paper: https://doi.org/" + PAPER_DOI)),
     # existing description and title are kept; only the shared fields are added
     "CONUS_Monthly_LAI_30m_obscount": dict(COMMON),
 }

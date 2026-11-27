@@ -13,6 +13,7 @@
 // Viewer: the LAI, QA, and nvalid layers are drawn together (top to bottom); each has its own
 //   on/off switch and opacity slider. Year and month apply to all layers (nvalid is yearly).
 // Code & docs: https://github.com/UW-GCRL/CONUS-30m-LAI-mapping
+// Paper: You, Kang & Chen (2026), Scientific Data, https://doi.org/10.1038/s41597-026-08731-w
 // ============================================================
 
 var LAI    = ee.ImageCollection('projects/ee-hyou34/assets/CONUS_Monthly_LAI_30m');
@@ -62,7 +63,10 @@ var assetLink = ui.Label('Open asset in Code Editor', {fontSize:'12px', color:'#
 assetLink.setUrl('https://code.earthengine.google.com/?asset=projects/ee-hyou34/assets/CONUS_Monthly_LAI_30m');
 var repoLink = ui.Label('Code & documentation on GitHub', {fontSize:'12px', color:'#1a73e8', margin:'2px 10px'});
 repoLink.setUrl('https://github.com/UW-GCRL/CONUS-30m-LAI-mapping');
-var cite = ui.Label('Data: You, Kang & Chen (2026), Zenodo, doi.org/10.5281/zenodo.23374236  |  Algorithm: Kang et al. (2021) RSE 258, 112383.',
+var paperLink = ui.Label('Paper: You, Kang & Chen (2026), Scientific Data', {fontSize:'12px', color:'#1a73e8', margin:'2px 10px'});
+paperLink.setUrl('https://doi.org/10.1038/s41597-026-08731-w');
+var cite = ui.Label('Cite: You, Kang & Chen (2026) Sci. Data, doi.org/10.1038/s41597-026-08731-w; data record: Zenodo, ' +
+                    'doi.org/10.5281/zenodo.23374236  |  Algorithm: Kang et al. (2021) RSE 258, 112383.',
                     {fontSize:'10px', color:'#888', margin:'6px 10px'});
 
 // ---- Legends ----
@@ -220,7 +224,7 @@ var layerPanel = ui.Panel([ui.Label('Layers (drawn top to bottom)', {fontWeight:
 var panel = ui.Panel({
   widgets: [title, subtitle, dateRow, layerPanel, info, hint,
             ui.Label('Pixel time series', {fontWeight:'bold', margin:'8px 0 0 10px'}), chartPanel,
-            dlTitle, dlCode, assetLink, repoLink, cite],
+            dlTitle, dlCode, paperLink, assetLink, repoLink, cite],
   style: {width:'400px', padding:'0'}
 });
 ui.root.insert(0, panel);
